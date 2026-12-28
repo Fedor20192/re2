@@ -1080,9 +1080,13 @@ bool RE2::MatchImpl(absl::string_view text,
           required_set_->Find(subtext.data(),
                               subtext.data() + subtext.size()) == NULL)
         return false;
-      if (prog_->can_prefix_accel() &&
-          prog_->PrefixAccel(subtext.data(), subtext.size()) == NULL)
-        return false;
+      if (prog_->can_prefix_accel()) {
+        const char* p = static_cast<const char*>(prog_->PrefixAccel(subtext.data(), subtext.size()));
+        if (p == NULL) {
+          return false;
+        }
+        subtext.remove_prefix(p - subtext.data());
+      }
 
       if (ncap > 1) {
         int found = prog_->SearchTDFA(subtext, text, Prog::kUnanchored, kind,
