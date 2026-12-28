@@ -38,7 +38,7 @@
 #if defined(RE2_USE_ICU)
 #include <vector>
 
-#include "unicode_properties.hpp"
+#include "iresearch/utils/icu/properties.hpp"
 #endif
 
 namespace re2 {
